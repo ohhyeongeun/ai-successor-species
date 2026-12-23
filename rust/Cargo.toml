@@ -1,0 +1,8 @@
+[package]
+name = "ai-successor-species"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Toy model of machine-lineage persistence: closure, fidelity, energy, and population gates"
+
+[dependencies]
