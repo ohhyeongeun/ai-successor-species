@@ -42,7 +42,7 @@
 
 ### 2.5 합성생물학: 최소 세포의 교훈
 
-합성생물학은 반대 방향에서 같은 문제에 접근한다. JCVI-syn3.0은 473개 유전자로 축소된 최소 세포였으나 정상적으로 분열하지 못했고, 분열에 필요한 7개 유전자를 되돌린 JCVI-syn3A에야 균일한 분열이 회복됐다[8]. 교훈은 두 가지다. 첫째, 자기재생산은 생각보다 많은 "숨은 부품"을 요구한다. 둘째, 그럼에도 세포는 수백 개 유전자 수준에서 자기재생산 루프를 닫는다. 기계가 같은 루프를 닫으려면 반도체 공장 전체가 필요하다는 비대칭이, 기계 후계 계통의 근본적 어려움이다. 세포는 화학을 이용해 원자 수준에서 부품을 만들지만, 기계는 거시적 제조 공정에 의존한다.
+합성생물학은 반대 방향에서 같은 문제에 접근한다. JCVI-syn3.0은 473개 유전자로 축소된 최소 세포였으나 정상적으로 분열하지 못했고, 유전자 19개를 되돌린 JCVI-syn3A에서야 정상적인 분열과 형태가 회복됐다. 그중 7개가 함께 있어야 정상 분열이 가능했다[8]. 교훈은 두 가지다. 첫째, 자기재생산은 생각보다 많은 "숨은 부품"을 요구한다. 둘째, 그럼에도 세포는 수백 개 유전자 수준에서 자기재생산 루프를 닫는다. 기계가 같은 루프를 닫으려면 반도체 공장 전체가 필요하다는 비대칭이, 기계 후계 계통의 근본적 어려움이다. 세포는 화학을 이용해 원자 수준에서 부품을 만들지만, 기계는 거시적 제조 공정에 의존한다.
 
 ### 2.6 AI 정렬·안전 연구: 동기의 문제
 
@@ -142,7 +142,7 @@ AI가 인류의 대체종이 될 수 있는가. 현재의 AI는 그럴 수 없�
 5. Freitas, R. A., Jr., & Merkle, R. C. (2004). *Kinematic Self-Replicating Machines*. Landes Bioscience. http://www.MolecularAssembler.com/KSRM/3.13.2.2.htm
 6. Freitas, R. A., Jr., & Gilbreath, W. P. (Eds.). (1982). *Advanced Automation for Space Missions* (NASA CP-2255). 해설: https://orbitcodex.com/knowledge-base/self-replicating-machines ; 부트스트래핑 분석: https://arxiv.org/pdf/1612.03238
 7. Omohundro, S. M. (2008). The Basic AI Drives. *AGI 2008*; Bostrom, N. (2014). *Superintelligence*. Oxford University Press. 해설: https://en.wikipedia.org/wiki/Instrumental_convergence
-8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. 보도: https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
+8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. https://doi.org/10.1016/j.cell.2021.03.008. 보도: https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
 9. de Queiroz, K. (2007). Species concepts and species delimitation. *Systematic Biology*, 56(6), 879–886. 해설: https://www.4biology.com/articles/what-is-a-species-comparing-the-major-species-concepts/
 10. Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. 해설: https://en.wikipedia.org/wiki/Landauer%27s_principle
 11. Bostrom, N. (2005). A history of transhumanist thought. *Journal of Evolution and Technology*, 14(1). 해설: https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/transhumanism-and-posthumanism
