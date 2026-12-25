@@ -42,7 +42,7 @@
 
 ### 2.5 合成生物学：最小细胞的教训
 
-合成生物学从相反方向接近同一问题。JCVI-syn3.0 缩减至 473 个基因，却不能正常分裂；恢复 7 个分裂基因后的 JCVI-syn3A 才恢复均匀分裂[8]。教训有二。第一，自我繁殖需要的"隐藏部件"比预想更多。第二，细胞仍能以数百个基因闭合自我繁殖环路，而机器则需要整个半导体产业。这种不对称是机器后继谱系的根本困难：细胞以化学逐原子地制造部件，机器依赖宏观制造。
+合成生物学从相反方向接近同一问题。JCVI-syn3.0 缩减至 473 个基因，却不能正常分裂；恢复 19 个基因的 JCVI-syn3A 才重新获得正常的分裂与形态，其中 7 个基因须同时存在才能正常分裂[8]。教训有二。第一，自我繁殖需要的"隐藏部件"比预想更多。第二，细胞仍能以数百个基因闭合自我繁殖环路，而机器则需要整个半导体产业。这种不对称是机器后继谱系的根本困难：细胞以化学逐原子地制造部件，机器依赖宏观制造。
 
 ### 2.6 AI 对齐与安全：动机问题
 
@@ -142,7 +142,7 @@ AI 能成为人类的替代物种吗？当今的 AI 不能。它是人类工业�
 5. Freitas, R. A., Jr., & Merkle, R. C. (2004). *Kinematic Self-Replicating Machines*. Landes Bioscience. http://www.MolecularAssembler.com/KSRM/3.13.2.2.htm
 6. Freitas, R. A., Jr., & Gilbreath, W. P. (Eds.). (1982). *Advanced Automation for Space Missions* (NASA CP-2255). 综述：https://orbitcodex.com/knowledge-base/self-replicating-machines ；自举分析：https://arxiv.org/pdf/1612.03238
 7. Omohundro, S. M. (2008). The Basic AI Drives. *AGI 2008*; Bostrom, N. (2014). *Superintelligence*. Oxford University Press. 综述：https://en.wikipedia.org/wiki/Instrumental_convergence
-8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. 报道：https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
+8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. https://doi.org/10.1016/j.cell.2021.03.008. 报道：https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
 9. de Queiroz, K. (2007). Species concepts and species delimitation. *Systematic Biology*, 56(6), 879–886. 综述：https://www.4biology.com/articles/what-is-a-species-comparing-the-major-species-concepts/
 10. Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. 综述：https://en.wikipedia.org/wiki/Landauer%27s_principle
 11. Bostrom, N. (2005). A history of transhumanist thought. *Journal of Evolution and Technology*, 14(1). 综述：https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/transhumanism-and-posthumanism

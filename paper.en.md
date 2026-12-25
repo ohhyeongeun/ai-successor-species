@@ -42,7 +42,7 @@ Von Neumann formalized the logic of self-reproduction in the 1940s. The key is t
 
 ### 2.5 Synthetic biology: lessons of the minimal cell
 
-Synthetic biology approaches the same problem from the opposite direction. JCVI-syn3.0, reduced to 473 genes, could not divide normally; only after restoring seven division genes did JCVI-syn3A recover uniform division [8]. Two lessons follow. First, self-reproduction requires more "hidden parts" than expected. Second, a cell nonetheless closes the self-reproduction loop with hundreds of genes, whereas a machine would need an entire semiconductor industry. This asymmetry is the fundamental difficulty of a machine successor lineage: cells build parts atom by atom with chemistry; machines depend on macroscopic manufacturing.
+Synthetic biology approaches the same problem from the opposite direction. JCVI-syn3.0, reduced to 473 genes, could not divide normally; normal division and shape returned only in JCVI-syn3A, which restores 19 genes, seven of which are needed together for normal division [8]. Two lessons follow. First, self-reproduction requires more "hidden parts" than expected. Second, a cell nonetheless closes the self-reproduction loop with hundreds of genes, whereas a machine would need an entire semiconductor industry. This asymmetry is the fundamental difficulty of a machine successor lineage: cells build parts atom by atom with chemistry; machines depend on macroscopic manufacturing.
 
 ### 2.6 AI alignment and safety: the question of motive
 
@@ -142,7 +142,7 @@ Inverting the question is more productive. Asking after the conditions for a suc
 5. Freitas, R. A., Jr., & Merkle, R. C. (2004). *Kinematic Self-Replicating Machines*. Landes Bioscience. http://www.MolecularAssembler.com/KSRM/3.13.2.2.htm
 6. Freitas, R. A., Jr., & Gilbreath, W. P. (Eds.). (1982). *Advanced Automation for Space Missions* (NASA CP-2255). Overview: https://orbitcodex.com/knowledge-base/self-replicating-machines ; bootstrapping analysis: https://arxiv.org/pdf/1612.03238
 7. Omohundro, S. M. (2008). The Basic AI Drives. *AGI 2008*; Bostrom, N. (2014). *Superintelligence*. Oxford University Press. Overview: https://en.wikipedia.org/wiki/Instrumental_convergence
-8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. Report: https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
+8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. https://doi.org/10.1016/j.cell.2021.03.008. Report: https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
 9. de Queiroz, K. (2007). Species concepts and species delimitation. *Systematic Biology*, 56(6), 879–886. Overview: https://www.4biology.com/articles/what-is-a-species-comparing-the-major-species-concepts/
 10. Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. Overview: https://en.wikipedia.org/wiki/Landauer%27s_principle
 11. Bostrom, N. (2005). A history of transhumanist thought. *Journal of Evolution and Technology*, 14(1). Overview: https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/transhumanism-and-posthumanism
