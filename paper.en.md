@@ -56,6 +56,8 @@ A successor lineage is a population, not an individual. The Allee effect and min
 
 Combining the schools' conditions yields six gates. Each is necessary; the assessment is set by the weakest.
 
+**Table 1.** Six gates for a successor lineage. Source: author's synthesis of the literature in Section 2.
+
 | Gate | Condition | Failure mode |
 |---|---|---|
 | 1. Material closure | Produce all own parts from raw materials | Halts when stockpiled parts run out |
@@ -107,6 +109,8 @@ In the replicator equation, variants fitter than the population mean increase in
 
 The Rust model implements these gates as a transparent toy model. Parameters are illustrative, not measured; the purpose is to reveal which gate binds. Fifty-generation simulations give:
 
+**Table 2.** Results of the 50-generation simulation with illustrative inputs. Source: author's calculation (`rust/`).
+
 | Scenario | Information factor σ·q^L | Supply reliability | Effective R₀ | Weakest gate | Verdict |
 |---|---|---|---|---|---|
 | Present-day AI | 1.36 | 0.40 | 0.24 | 0.02 (closure) | Dependent artifact; declines |
@@ -133,21 +137,25 @@ Can AI become a successor species to humanity? Present-day AI cannot. It is a pr
 
 Inverting the question is more productive. Asking after the conditions for a successor lineage is asking after our civilization's dependency structure. The six gates are at once AI's limits and a mirror showing how complex a closed loop human civilization itself stands upon.
 
+## AI-Assistance Disclosure
+
+In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliography against Crossref and to add in-text citations and table captions.
+
 ## References
 
-1. von Neumann, J. (1966). *Theory of Self-Reproducing Automata* (A. W. Burks, Ed.). University of Illinois Press. Overview: https://en.wikipedia.org/wiki/Von_Neumann_universal_constructor
-2. Eigen, M. (2002). Error catastrophe and antiviral strategy. *PNAS*, 99(21), 13374–13376. https://pmc.ncbi.nlm.nih.gov/articles/PMC129678/
+1. von Neumann, J. (1966). *Theory of Self-Reproducing Automata* (A. W. Burks, Ed.). University of Illinois Press.
+2. Eigen, M. (2002). Error catastrophe and antiviral strategy. *PNAS*, 99(21), 13374–13376. https://doi.org/10.1073/pnas.212514799
 3. NASA Astrobiology. Defining Life: Q&A with Scientist Gerald Joyce. https://astrobiology.nasa.gov/news/defining-life-qa-with-scientist-gerald-joyce/
-4. Maturana, H. R., & Varela, F. J. (1980). *Autopoiesis and Cognition: The Realization of the Living*. Reidel. Overview: https://en.wikipedia.org/wiki/Autopoietic
+4. Maturana, H. R., & Varela, F. J. (1980). *Autopoiesis and Cognition: The Realization of the Living*. Reidel.
 5. Freitas, R. A., Jr., & Merkle, R. C. (2004). *Kinematic Self-Replicating Machines*. Landes Bioscience. http://www.MolecularAssembler.com/KSRM/3.13.2.2.htm
-6. Freitas, R. A., Jr., & Gilbreath, W. P. (Eds.). (1982). *Advanced Automation for Space Missions* (NASA CP-2255). Overview: https://orbitcodex.com/knowledge-base/self-replicating-machines ; bootstrapping analysis: https://arxiv.org/pdf/1612.03238
-7. Omohundro, S. M. (2008). The Basic AI Drives. *AGI 2008*; Bostrom, N. (2014). *Superintelligence*. Oxford University Press. Overview: https://en.wikipedia.org/wiki/Instrumental_convergence
-8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. https://doi.org/10.1016/j.cell.2021.03.008. Report: https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
-9. de Queiroz, K. (2007). Species concepts and species delimitation. *Systematic Biology*, 56(6), 879–886. Overview: https://www.4biology.com/articles/what-is-a-species-comparing-the-major-species-concepts/
-10. Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. Overview: https://en.wikipedia.org/wiki/Landauer%27s_principle
-11. Bostrom, N. (2005). A history of transhumanist thought. *Journal of Evolution and Technology*, 14(1). Overview: https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/transhumanism-and-posthumanism
-12. International Research Institute. Semiconductors and Critical Supply Chains. https://internationalresearchinstitute.org/publications/semiconductors-supply-chains
-13. Courchamp, F., Berec, L., & Gascoigne, J. (2008). *Allee Effects in Ecology and Conservation*. Oxford University Press. Overview: https://crvscience.com/wiki/allee-effect
+6. Freitas, R. A., Jr., & Gilbreath, W. P. (Eds.). (1982). *Advanced Automation for Space Missions* (NASA CP-2255).
+7. Omohundro, S. M. (2008). The Basic AI Drives. *AGI 2008*; Bostrom, N. (2014). *Superintelligence*. Oxford University Press.
+8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. https://doi.org/10.1016/j.cell.2021.03.008
+9. de Queiroz, K. (2007). Species concepts and species delimitation. *Systematic Biology*, 56(6), 879–886. https://doi.org/10.1080/10635150701701083
+10. Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. https://doi.org/10.1147/rd.53.0183
+11. Bostrom, N. (2005). A history of transhumanist thought. *Journal of Evolution and Technology*, 14(1).
+12. Khan, S. M., Mann, A., & Peterson, D. (2021). *The Semiconductor Supply Chain: Assessing National Competitiveness*. Center for Security and Emerging Technology. https://doi.org/10.51593/20190016
+13. Courchamp, F., Berec, L., & Gascoigne, J. (2008). *Allee Effects in Ecology and Conservation*. Oxford University Press.
 
 ## Appendix: reproduction
 
@@ -156,5 +164,7 @@ Inverting the question is more productive. Asking after the conditions for a suc
 cd rust && cargo test && cargo run -- --generations 50
 
 # Lean formalization (requires Mathlib, no sorry)
-cd lean && lake build   # or, in an existing Mathlib environment: lake env lean SuccessorModel.lean
+cd lean && lake build
+# or, in an existing Mathlib environment:
+lake env lean SuccessorModel.lean
 ```

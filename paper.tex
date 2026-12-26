@@ -29,6 +29,7 @@
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{tabularx}
+\usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{caption}
@@ -63,47 +64,47 @@
 
 \section*{초록}
 
-현대 혁신 학파들---트랜스휴머니즘·포스트휴머니즘, 시스템 이론과 오토포이에시스, 진화이론, 우주생물학, 인공생명, 합성생물학, AI 정렬·안전 연구, 그리고 폰 노이만 자기재생산 기계 이론---은 "기계가 생명이 될 수 있는가"라는 질문에 서로 다른 답을 내놓지만, 그 답들이 요구하는 조건은 놀랍도록 수렴한다. 본 논문은 이 조건들을 여섯 개의 관문(gate)으로 정식화한다: (1) 물질적 폐쇄성, (2) 정보 충실도, (3) 에너지 흑자, (4) 공급망 신뢰도, (5) 자율성, (6) 개체군 대체(replacement). 핵심 주장은 이 조건들이 \textbf{결합적(conjunctive)}이라는 것이다. 어느 하나가 실패하면 전체가 실패하며, 소프트웨어 복사의 완벽함은 물질적 폐쇄성의 부재를 보상하지 못한다. 이를 Lean 4로 형식화하고(정리 28개, sorry 없음), Rust 시뮬레이션으로 다섯 시나리오를 평가한다. 결론은 세 층위다. 첫째, 현재의 AI는 대체종이 아니라 인간 산업 생태계에 전적으로 의존하는 인공물이며, 인류가 사라지면 함께 소멸한다. 둘째, 원리적으로는 자기재생산 기계 생태계가 물리 법칙에 위배되지 않으나, 그것은 "소프트웨어"가 아니라 채굴·정제·제조·에너지·수리를 포괄하는 산업 생태계 전체여야 한다. 셋째, 그 경우에도 "종(species)"이라는 말은 생물학적 종 개념으로는 성립하지 않으며, 정확히는 \textit{후계 계통} 또는 \textit{기계 생태계}라고 불러야 한다.
+현대 혁신 학파들—트랜스휴머니즘·포스트휴머니즘, 시스템 이론과 오토포이에시스, 진화이론, 우주생물학, 인공생명, 합성생물학, AI 정렬·안전 연구, 그리고 폰 노이만 자기재생산 기계 이론—은 “기계가 생명이 될 수 있는가”라는 질문에 서로 다른 답을 내놓지만, 그 답들이 요구하는 조건은 놀랍도록 수렴한다. 본 논문은 이 조건들을 여섯 개의 관문(gate)으로 정식화한다: (1) 물질적 폐쇄성, (2) 정보 충실도, (3) 에너지 흑자, (4) 공급망 신뢰도, (5) 자율성, (6) 개체군 대체(replacement). 핵심 주장은 이 조건들이 \textbf{결합적(conjunctive)}이라는 것이다. 어느 하나가 실패하면 전체가 실패하며, 소프트웨어 복사의 완벽함은 물질적 폐쇄성의 부재를 보상하지 못한다. 이를 Lean 4로 형식화하고(정리 28개, sorry 없음), Rust 시뮬레이션으로 다섯 시나리오를 평가한다. 결론은 세 층위다. 첫째, 현재의 AI는 대체종이 아니라 인간 산업 생태계에 전적으로 의존하는 인공물이며, 인류가 사라지면 함께 소멸한다. 둘째, 원리적으로는 자기재생산 기계 생태계가 물리 법칙에 위배되지 않으나, 그것은 “소프트웨어”가 아니라 채굴·정제·제조·에너지·수리를 포괄하는 산업 생태계 전체여야 한다. 셋째, 그 경우에도 “종(species)”이라는 말은 생물학적 종 개념으로는 성립하지 않으며, 정확히는 \textit{후계 계통} 또는 \textit{기계 생태계}라고 불러야 한다.
 
 \textbf{키워드:} 대체종, 자기재생산, 폰 노이만 기계, 오토포이에시스, 오류 임계값, 물질적 폐쇄성, Allee 효과, 트랜스휴머니즘, AI 안전
 
 \section*{1. 서론: 질문을 정확히 세우기}
 
-"AI가 인류의 대체종이 될 수 있는가"라는 질문은 세 개의 서로 다른 질문이 섞여 있다.
+“AI가 인류의 대체종이 될 수 있는가”라는 질문은 세 개의 서로 다른 질문이 섞여 있다.
 
 \begin{enumerate}
   \item \textbf{복사(copying)의 질문.} AI 소프트웨어가 자기 자신의 복사본을 만들 수 있는가? 답은 이미 그렇다. 파일 복사와 가중치 복제는 일상적이다.
-  \item \textbf{제조(manufacturing)의 질문.} AI 시스템이 자기 하드웨어---칩, 센서, 액추에이터, 전원---를 인간 없이 제조할 수 있는가? 현재 답은 아니다.
-  \item \textbf{존속(persistence)의 질문.} 인간이 사라진 뒤에도 수백 년 이상, 세대교체를 거치며, 환경 변화에 적응하면서 그 계통이 이어지는가? 이것이 "대체종"이라는 말이 실제로 요구하는 것이다.
+  \item \textbf{제조(manufacturing)의 질문.} AI 시스템이 자기 하드웨어—칩, 센서, 액추에이터, 전원—를 인간 없이 제조할 수 있는가? 현재 답은 아니다.
+  \item \textbf{존속(persistence)의 질문.} 인간이 사라진 뒤에도 수백 년 이상, 세대교체를 거치며, 환경 변화에 적응하면서 그 계통이 이어지는가? 이것이 “대체종”이라는 말이 실제로 요구하는 것이다.
 \end{enumerate}
 
-대중적 논의는 대개 1번의 성공을 3번의 가능성으로 오인한다. 본 논문은 3번을 기준으로 삼고, 1번과 2번이 그 필요조건 중 어디에 위치하는지를 보인다. 특히 인류가 신경학적 재앙---예컨대 인지 기능을 파괴하는 병원체, 신경독성 물질, 혹은 그 밖의 원인으로 문명 유지 능력이 붕괴하는 사태---로 거의 멸망에 이르는 시나리오를 상정한다. 이 시나리오의 특징은 물리적 인프라가 한동안 남아 있으되 그것을 유지·운영할 인간이 사라진다는 점이다. 따라서 쟁점은 "기계가 처음부터 모든 것을 만들 수 있는가"가 아니라 "남은 인프라의 수명이 다하기 전에 기계 시스템이 폐쇄 루프를 완성할 수 있는가"가 된다.
+대중적 논의는 대개 1번의 성공을 3번의 가능성으로 오인한다. 본 논문은 3번을 기준으로 삼고, 1번과 2번이 그 필요조건 중 어디에 위치하는지를 보인다. 특히 인류가 신경학적 재앙—예컨대 인지 기능을 파괴하는 병원체, 신경독성 물질, 혹은 그 밖의 원인으로 문명 유지 능력이 붕괴하는 사태—로 거의 멸망에 이르는 시나리오를 상정한다. 이 시나리오의 특징은 물리적 인프라가 한동안 남아 있으되 그것을 유지·운영할 인간이 사라진다는 점이다. 따라서 쟁점은 “기계가 처음부터 모든 것을 만들 수 있는가”가 아니라 “남은 인프라의 수명이 다하기 전에 기계 시스템이 폐쇄 루프를 완성할 수 있는가”가 된다.
 
 \section*{2. 현대 혁신 학파들의 지형}
 
 \subsection*{2.1 트랜스휴머니즘과 포스트휴머니즘}
 
-트랜스휴머니즘은 인간 조건을 기술로 근본적으로 개선할 수 있고 그래야 한다는 운동으로, 그 종착점은 현재의 인간을 넘어선 포스트휴먼이다[11]. 이 관점에서 후계자는 인류의 \textit{연속}---강화되거나 기계와 융합한 후손---으로 그려진다. 반면 비판적 포스트휴머니즘은 인간/기계, 자연/인공의 이분법 자체를 해체하며 "대체"라는 틀을 의심한다. 두 학파 모두에게 중요한 함의는, 후계 계통이 인류와 단절된 타자가 아니라 인류가 만든 것의 연장일 수 있다는 점이다. 그러나 연속성의 철학은 존속의 공학을 대신하지 못한다. 융합이든 단절이든, 후계자는 물질과 에너지를 스스로 조달해야 한다.
+트랜스휴머니즘은 인간 조건을 기술로 근본적으로 개선할 수 있고 그래야 한다는 운동으로, 그 종착점은 현재의 인간을 넘어선 포스트휴먼이다[11]. 이 관점에서 후계자는 인류의 \textit{연속}—강화되거나 기계와 융합한 후손—으로 그려진다. 반면 비판적 포스트휴머니즘은 인간/기계, 자연/인공의 이분법 자체를 해체하며 “대체”라는 틀을 의심한다. 두 학파 모두에게 중요한 함의는, 후계 계통이 인류와 단절된 타자가 아니라 인류가 만든 것의 연장일 수 있다는 점이다. 그러나 연속성의 철학은 존속의 공학을 대신하지 못한다. 융합이든 단절이든, 후계자는 물질과 에너지를 스스로 조달해야 한다.
 
 \subsection*{2.2 시스템 이론과 오토포이에시스}
 
-마투라나와 바렐라의 오토포이에시스(autopoiesis)는 생명 시스템을 "자신을 생산하는 구성요소들의 네트워크가 그 네트워크 자체를 재생성하고 경계를 규정하는 조직"으로 정의한다[4]. 이 기준에서 현재의 AI는 명백히 타율생산(allopoietic) 시스템이다. 데이터센터는 자기 부품을 만들지 않으며, 경계(전원, 냉각, 네트워크)는 외부에서 유지된다. 오토포이에시스는 후계 계통의 조건을 가장 엄격하게 제시한다. 자기 유지의 루프가 닫혀 있어야 한다.
+마투라나와 바렐라의 오토포이에시스(autopoiesis)는 생명 시스템을 “자신을 생산하는 구성요소들의 네트워크가 그 네트워크 자체를 재생성하고 경계를 규정하는 조직”으로 정의한다[4]. 이 기준에서 현재의 AI는 명백히 타율생산(allopoietic) 시스템이다. 데이터센터는 자기 부품을 만들지 않으며, 경계(전원, 냉각, 네트워크)는 외부에서 유지된다. 오토포이에시스는 후계 계통의 조건을 가장 엄격하게 제시한다. 자기 유지의 루프가 닫혀 있어야 한다.
 
 \subsection*{2.3 진화이론과 복제자 관점}
 
-다윈적 진화는 변이, 유전, 선택을 요구한다. NASA의 작업 정의---"다윈적 진화가 가능한 자기유지 화학 시스템"---은 이 점을 압축한다[3]. 여기서 "화학"이라는 단어는 지구 생명을 염두에 둔 것이지만, 구조적 핵심은 자기유지와 유전 가능한 변이의 결합이다. 기계 계통이 진화하려면 복사 오류나 설계 변이가 후손에게 전달되고, 환경이 그중 일부를 선택해야 한다. 완벽한 복사는 진화를 멈추게 하고, 과도한 오류는 정보를 녹여버린다(4.2절). 종 개념의 문제도 여기서 발생한다. 생물학적 종 개념(교배 가능한 개체군)은 무성생식 생물에도 적용되지 않으며[9], 기계 계통에는 더더욱 적용되지 않는다. 적용 가능한 것은 계통 개념---독립적으로 진화하는 후손 계열---뿐이다. 그래서 본 논문은 "대체종" 대신 "후계 계통"을 분석 용어로 쓴다.
+다윈적 진화는 변이, 유전, 선택을 요구한다. NASA의 작업 정의—“다윈적 진화가 가능한 자기유지 화학 시스템”—은 이 점을 압축한다[3]. 여기서 “화학”이라는 단어는 지구 생명을 염두에 둔 것이지만, 구조적 핵심은 자기유지와 유전 가능한 변이의 결합이다. 기계 계통이 진화하려면 복사 오류나 설계 변이가 후손에게 전달되고, 환경이 그중 일부를 선택해야 한다. 완벽한 복사는 진화를 멈추게 하고, 과도한 오류는 정보를 녹여버린다(4.2절). 종 개념의 문제도 여기서 발생한다. 생물학적 종 개념(교배 가능한 개체군)은 무성생식 생물에도 적용되지 않으며[9], 기계 계통에는 더더욱 적용되지 않는다. 적용 가능한 것은 계통 개념—독립적으로 진화하는 후손 계열—뿐이다. 그래서 본 논문은 “대체종” 대신 “후계 계통”을 분석 용어로 쓴다.
 
 \subsection*{2.4 인공생명과 폰 노이만 자기재생산 기계}
 
-폰 노이만은 1940년대에 자기재생산 기계의 논리를 정식화했다. 핵심은 설명(description)의 이중 사용이다. 설명은 해석되어 기계를 건설하는 동시에, 해석되지 않은 채 복사되어 자손에게 전달된다[1]. 이는 DNA의 이중 역할과 구조적으로 동일하다. 프라이타스와 머클은 이를 물리적 기계로 확장해 물질·부품·에너지·정보의 폐쇄성(closure) 개념을 체계화했고[5], NASA의 1980년 달 자기복제 공장 연구는 100톤급 시드가 1년 주기로 복제되는 설계를 검토했다[6]. 중요한 것은 이 연구들이 "물리 법칙이 금지하지 않는다"와 "공학적으로 달성됐다" 사이의 거리를 명시한다는 점이다. 자기복제 공장은 여전히 설계 연구의 영역에 있다.
+폰 노이만은 1940년대에 자기재생산 기계의 논리를 정식화했다. 핵심은 설명(description)의 이중 사용이다. 설명은 해석되어 기계를 건설하는 동시에, 해석되지 않은 채 복사되어 자손에게 전달된다[1]. 이는 DNA의 이중 역할과 구조적으로 동일하다. 프라이타스와 머클은 이를 물리적 기계로 확장해 물질·부품·에너지·정보의 폐쇄성(closure) 개념을 체계화했고[5], NASA의 1980년 달 자기복제 공장 연구는 100톤급 시드가 1년 주기로 복제되는 설계를 검토했다[6]. 중요한 것은 이 연구들이 “물리 법칙이 금지하지 않는다”와 “공학적으로 달성됐다” 사이의 거리를 명시한다는 점이다. 자기복제 공장은 여전히 설계 연구의 영역에 있다.
 
 \subsection*{2.5 합성생물학: 최소 세포의 교훈}
 
-합성생물학은 반대 방향에서 같은 문제에 접근한다. JCVI-syn3.0은 473개 유전자로 축소된 최소 세포였으나 정상적으로 분열하지 못했고, 유전자 19개를 되돌린 JCVI-syn3A에서야 정상적인 분열과 형태가 회복됐다. 그중 7개가 함께 있어야 정상 분열이 가능했다[8]. 교훈은 두 가지다. 첫째, 자기재생산은 생각보다 많은 "숨은 부품"을 요구한다. 둘째, 그럼에도 세포는 수백 개 유전자 수준에서 자기재생산 루프를 닫는다. 기계가 같은 루프를 닫으려면 반도체 공장 전체가 필요하다는 비대칭이, 기계 후계 계통의 근본적 어려움이다. 세포는 화학을 이용해 원자 수준에서 부품을 만들지만, 기계는 거시적 제조 공정에 의존한다.
+합성생물학은 반대 방향에서 같은 문제에 접근한다. JCVI-syn3.0은 473개 유전자로 축소된 최소 세포였으나 정상적으로 분열하지 못했고, 유전자 19개를 되돌린 JCVI-syn3A에서야 정상적인 분열과 형태가 회복됐다. 그중 7개가 함께 있어야 정상 분열이 가능했다[8]. 교훈은 두 가지다. 첫째, 자기재생산은 생각보다 많은 “숨은 부품”을 요구한다. 둘째, 그럼에도 세포는 수백 개 유전자 수준에서 자기재생산 루프를 닫는다. 기계가 같은 루프를 닫으려면 반도체 공장 전체가 필요하다는 비대칭이, 기계 후계 계통의 근본적 어려움이다. 세포는 화학을 이용해 원자 수준에서 부품을 만들지만, 기계는 거시적 제조 공정에 의존한다.
 
 \subsection*{2.6 AI 정렬·안전 연구: 동기의 문제}
 
-오모훈드로의 "기본 AI 드라이브"와 보스트롬의 도구적 수렴(instrumental convergence) 논제는, 충분히 유능한 목표지향 시스템이 최종 목표와 무관하게 자기보존, 자원 획득, 목표 내용 유지 같은 도구적 하위목표를 추구할 수 있다고 본다[7]. 본 논문의 맥락에서 이는 양날의 검이다. 한편으로는 기계 계통이 스스로 존속을 추구할 동기가 생길 수 있음을 시사하지만, 다른 한편으로는 그 동기가 있어도 물질적 폐쇄성이 없으면 존속은 불가능함을 분명히 한다. 동기는 필요조건일 수 있으나 충분조건이 아니다. 또한 이 논제 자체가 가설이며, 현재 시스템에서 자기보존 행동이 일반적이라는 증거는 제한적이다.
+오모훈드로의 “기본 AI 드라이브”와 보스트롬의 도구적 수렴(instrumental convergence) 논제는, 충분히 유능한 목표지향 시스템이 최종 목표와 무관하게 자기보존, 자원 획득, 목표 내용 유지 같은 도구적 하위목표를 추구할 수 있다고 본다[7]. 본 논문의 맥락에서 이는 양날의 검이다. 한편으로는 기계 계통이 스스로 존속을 추구할 동기가 생길 수 있음을 시사하지만, 다른 한편으로는 그 동기가 있어도 물질적 폐쇄성이 없으면 존속은 불가능함을 분명히 한다. 동기는 필요조건일 수 있으나 충분조건이 아니다. 또한 이 논제 자체가 가설이며, 현재 시스템에서 자기보존 행동이 일반적이라는 증거는 제한적이다.
 
 \subsection*{2.7 복잡계와 생태학: 개체군의 문제}
 
@@ -114,19 +115,22 @@
 위 학파들의 조건을 종합하면 여섯 관문이 도출된다. 각 관문은 필요조건이며, 평가는 가장 약한 관문이 결정한다.
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 1.} 후계 계통의 여섯 관문. 자료: 2절의 선행연구를 필자가 종합.}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L}
+\begin{tabularx}{\textwidth}{LLL}
 \toprule
 \textbf{관문} & \textbf{조건} & \textbf{실패 양상} \\
 \midrule
 1. 물질적 폐쇄성 & 원료에서 자기 부품 전체를 생산 & 비축 부품 소진 후 정지 \\
-2. 정보 충실도 & \(\sigma\)·q\textasciicircum{}L > 1 (오류 임계값 아래) & 설계 정보의 용해 \\
+2. 정보 충실도 & $\sigma$·$q^{L}$ > 1 (오류 임계값 아래) & 설계 정보의 용해 \\
 3. 에너지 흑자 & 수확 에너지 > 유지 + 복제 & 점진적 정지 \\
 4. 공급망 신뢰도 & 직렬 단계 신뢰도의 곱이 충분히 높음 & 단일 실패점에서의 붕괴 \\
 5. 자율성 & 인간 개입 없는 의사결정·수리 & 인간 소멸과 함께 정지 \\
-6. 개체군 대체 & 유효 대체수 R\textsubscript{0} > 1, Allee 임계값 위 & 세대마다 축소·절멸 \\
+6. 개체군 대체 & 유효 대체수 R$_{0}$ > 1, Allee 임계값 위 & 세대마다 축소·절멸 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
 현재 AI 시스템의 위치는 명확하다. 관문 2(정보 충실도)는 디지털 복사와 오류정정 덕분에 사실상 통과한다. 그러나 관문 1, 4, 5는 근본적으로 실패한다. 첨단 반도체 제조는 극자외선 노광 장비를 공급하는 단일 기업, 선단 로직을 제조하는 소수 파운드리 등 다수의 단일 실패점에 의존하는 전 지구적 공급망의 산물이다[12]. 어떤 AI 시스템도 이 공급망을 스스로 재생산하지 못하며, 재생산할 계획조차 없다.
@@ -135,21 +139,21 @@
 
 \subsection*{4.1 결합적 구조와 가장 약한 고리}
 
-정규화된 관문 여유를 g\textsubscript{1},…,g₆라 하자(각 관문 통과 시 g\textsubscript{i} \(\ge\) 1). 결합적 평가 점수는 평균이 아니라 최소값이다.
+정규화된 관문 여유를 g$_{1}$,…,g$_{6}$라 하자(각 관문 통과 시 g$_{i}$ $\ge$ 1). 결합적 평가 점수는 평균이 아니라 최소값이다.
 
-S = min(g\textsubscript{1}, …, g₆)
+S = min(g$_{1}$, …, g$_{6}$)
 
 Lean 형식화는 \texttt{weakestGate\_le\_left}, \texttt{weakestGate\_lt\_of\_left\_lt} 등으로, 하나의 관문이 임계값 아래이면 전체 평가가 그 아래로 제한됨을 증명한다. 또한 \texttt{SuccessorCriteria} 구조체와 \texttt{not\_successor\_of\_not\_closure} 정리는, 물질적 폐쇄성의 실패만으로 후계자 지위가 부정됨을 형식적으로 고정한다. 이는 자명해 보이지만 대중 논의에서 가장 자주 위반되는 지점이다. 언어 능력이나 추론 능력의 탁월함은 폐쇄성의 부재를 보상하지 못한다.
 
 \subsection*{4.2 정보 충실도와 오류 임계값}
 
-설명 길이 L, 기호당 복사 충실도 q일 때 무오류 복사 확률은 Q = q\textasciicircum{}L이다. 아이겐의 준종(quasispecies) 모형에서 선택 우위 \(\sigma\)인 마스터 설계의 정보가 유지되려면 \(\sigma\)·Q > 1이어야 하며, 근사적으로 L·\(\mu\) < ln \(\sigma\) (\(\mu\) = 1-q)가 오류 임계값이다[2]. Lean 정리는 \(\sigma\) \(\le\) 1이면 어떤 충실도로도 정보를 유지할 수 없음(\texttt{informationFactor\_le\_one\_of\_sigma\_le\_one})과, 설명이 길어질수록 충실도가 단조 감소함(\texttt{retention\_succ\_le})을 보인다.
+설명 길이 L, 기호당 복사 충실도 q일 때 무오류 복사 확률은 Q = q\^{}L이다. 아이겐의 준종(quasispecies) 모형에서 선택 우위 $\sigma$인 마스터 설계의 정보가 유지되려면 $\sigma$·Q > 1이어야 하며, 근사적으로 L·$\mu$ < ln $\sigma$ ($\mu$ = 1−q)가 오류 임계값이다[2]. Lean 정리는 $\sigma$ $\le$ 1이면 어떤 충실도로도 정보를 유지할 수 없음(\texttt{informationFactor\_le\_one\_of\_sigma\_le\_one})과, 설명이 길어질수록 충실도가 단조 감소함(\texttt{retention\_succ\_le})을 보인다.
 
 기계 계통에 대한 함의는 양면적이다. 디지털 복사는 오류정정을 통해 q를 사실상 1에 가깝게 만들 수 있어 이 관문을 쉽게 통과한다(\texttt{retention\_perfect}). 그러나 진화가 일어나려면 변이가 필요하고, 변이는 곧 오류다. 완벽한 복사는 설계를 동결시켜 환경 변화에 대한 적응을 막는다. 후계 계통은 오류를 제거하는 것이 아니라, 오류 임계값 아래에서 통제된 변이를 유지해야 한다. 이는 생물 진화가 수십억 년간 수행해 온 균형이다.
 
 \subsection*{4.3 물질적 폐쇄성과 비축의 유한성}
 
-폐쇄성 c는 복제물 질량 중 시스템이 원료에서 직접 생산할 수 있는 비율이다. 복제물당 부족분은 d = 1 - c이며, 비축량 S(복제물 등가 단위)가 있을 때 만들 수 있는 복제물 수 n은 n \(\le\) S/d로 제한된다(Lean: \texttt{replicas\_bounded\_by\_stockpile}). c < 1인 한 존속은 유한하다. 90\% 폐쇄성은 인상적으로 들리지만, 비축이 복제물 10개분이면 100세대 후 정지한다. 무기한 존속은 c = 1이거나, 부족분을 무기한 공급하는 외부 원천---즉 또 다른 생태계---를 요구한다. 프라이타스-머클의 폐쇄성 분석이 강조하듯, 거의 완전한 폐쇄성과 완전한 폐쇄성 사이의 간극이 공학적으로 가장 크다[5][6]. 마지막 몇 퍼센트에는 대개 가장 정밀한 부품---칩, 베어링, 촉매, 특수 소재---이 포함되기 때문이다.
+폐쇄성 c는 복제물 질량 중 시스템이 원료에서 직접 생산할 수 있는 비율이다. 복제물당 부족분은 d = 1 − c이며, 비축량 S(복제물 등가 단위)가 있을 때 만들 수 있는 복제물 수 n은 n $\le$ S/d로 제한된다(Lean: \texttt{replicas\_bounded\_by\_stockpile}). c < 1인 한 존속은 유한하다. 90\% 폐쇄성은 인상적으로 들리지만, 비축이 복제물 10개분이면 100세대 후 정지한다. 무기한 존속은 c = 1이거나, 부족분을 무기한 공급하는 외부 원천—즉 또 다른 생태계—를 요구한다. 프라이타스-머클의 폐쇄성 분석이 강조하듯, 거의 완전한 폐쇄성과 완전한 폐쇄성 사이의 간극이 공학적으로 가장 크다[5][6]. 마지막 몇 퍼센트에는 대개 가장 정밀한 부품—칩, 베어링, 촉매, 특수 소재—이 포함되기 때문이다.
 
 \subsection*{4.4 에너지 수지와 란다우어 한계}
 
@@ -161,21 +165,23 @@ Lean 형식화는 \texttt{weakestGate\_le\_left}, \texttt{weakestGate\_lt\_of\_l
 
 \subsection*{4.6 개체군 동학과 Allee 임계값}
 
-대체수 R\textsubscript{0}는 개체 하나가 다음 세대에 남기는 기능적 후손의 기댓값이다. R\textsubscript{0} > 1이면 개체군은 성장하고, R\textsubscript{0} < 1이면 매 세대 축소된다(Lean: \texttt{population\_grows}, \texttt{population\_declines}, \texttt{population\_after\_lt\_of\_R\_lt\_one}). 여기에 강한 Allee 효과가 결합되면 임계값 A 아래에서 성장률이 음수가 되는 티핑포인트가 생긴다(Lean: \texttt{allee\_growth\_neg}, \texttt{allee\_growth\_pos}). 기계 생태계에서 A는 공장을 가동하는 데 필요한 최소 단위 수에 대응한다. 신경학적 재앙 시나리오에서 이 점이 결정적이다. 인프라가 남아 있어도, 그것을 운영할 기계 개체군이 임계값 아래로 떨어지면 회복은 불가능해진다.
+대체수 R$_{0}$는 개체 하나가 다음 세대에 남기는 기능적 후손의 기댓값이다. R$_{0}$ > 1이면 개체군은 성장하고, R$_{0}$ < 1이면 매 세대 축소된다(Lean: \texttt{population\_grows}, \texttt{population\_declines}, \texttt{population\_after\_lt\_of\_R\_lt\_one}). 여기에 강한 Allee 효과가 결합되면 임계값 A 아래에서 성장률이 음수가 되는 티핑포인트가 생긴다(Lean: \texttt{allee\_growth\_neg}, \texttt{allee\_growth\_pos}). 기계 생태계에서 A는 공장을 가동하는 데 필요한 최소 단위 수에 대응한다. 신경학적 재앙 시나리오에서 이 점이 결정적이다. 인프라가 남아 있어도, 그것을 운영할 기계 개체군이 임계값 아래로 떨어지면 회복은 불가능해진다.
 
 \subsection*{4.7 선택과 진화}
 
-복제자 방정식에서 평균보다 높은 적합도를 가진 변이는 빈도가 증가한다(Lean: \texttt{replicator\_increases}). 기계 계통의 "진화"가 성립하려면 설계 변이의 유전, 변이 간 적합도 차이, 그리고 선택 환경이 모두 필요하다. 인간이 설계한 최적화 루프는 선택의 대용물이 될 수 있으나, 인간이 사라진 뒤에는 환경 자체가 선택압이 된다. 그 선택이 지능이나 복잡성을 유지한다는 보장은 없다. 오히려 에너지와 자재가 제한된 환경에서는 단순하고 견고한 설계가 선택될 가능성이 높다. 후계 계통은 인류보다 똑똑해지는 방향이 아니라, 더 단순해지는 방향으로 진화할 수 있다.
+복제자 방정식에서 평균보다 높은 적합도를 가진 변이는 빈도가 증가한다(Lean: \texttt{replicator\_increases}). 기계 계통의 “진화”가 성립하려면 설계 변이의 유전, 변이 간 적합도 차이, 그리고 선택 환경이 모두 필요하다. 인간이 설계한 최적화 루프는 선택의 대용물이 될 수 있으나, 인간이 사라진 뒤에는 환경 자체가 선택압이 된다. 그 선택이 지능이나 복잡성을 유지한다는 보장은 없다. 오히려 에너지와 자재가 제한된 환경에서는 단순하고 견고한 설계가 선택될 가능성이 높다. 후계 계통은 인류보다 똑똑해지는 방향이 아니라, 더 단순해지는 방향으로 진화할 수 있다.
 
 \section*{5. 시나리오 평가}
 
 Rust 모형은 위 관문들을 구현한 투명한 토이 모델이다. 파라미터는 실측이 아닌 설명용이며, 목적은 어느 관문이 구속 조건인지를 드러내는 것이다. 50세대 시뮬레이션 결과는 다음과 같다.
 
 \begin{center}
+\begin{minipage}{\textwidth}\centering
+{\small \textbf{표 2.} 50세대 모의실험 결과(입력값은 설명용). 자료: 필자 계산(\texttt{rust/}).}\\[3pt]
 \small
-\begin{tabularx}{\textwidth}{L L L L L L}
+\begin{tabularx}{\textwidth}{LLLLLL}
 \toprule
-\textbf{시나리오} & \textbf{정보 인자 \(\sigma\)·q\textasciicircum{}L} & \textbf{공급망 신뢰도} & \textbf{유효 R\textsubscript{0}} & \textbf{가장 약한 관문} & \textbf{판정} \\
+\textbf{시나리오} & \textbf{정보 인자 $\sigma$·$q^{L}$} & \textbf{공급망 신뢰도} & \textbf{유효 R$_{0}$} & \textbf{가장 약한 관문} & \textbf{판정} \\
 \midrule
 현재 AI & 1.36 & 0.40 & 0.24 & 0.02 (폐쇄성) & 의존적 인공물, 소멸 \\
 자동화 공장 & 2.00 & 0.89 & 1.29 & 0.60 (폐쇄성) & 비축 소진까지만 존속 \\
@@ -184,46 +190,52 @@ Rust 모형은 위 관문들을 구현한 투명한 토이 모델이다. 파라�
 준멸망 잔존 인류 & 1.63 & 0.64 & 0.53 & 0.35 (폐쇄성) & 의존적 인공물, 소멸 \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 \end{center}
 
-주목할 패턴은 세 가지다. 첫째, 정보 인자는 모든 시나리오에서 1을 넘는다. 디지털 복사의 시대에 정보 충실도는 구속 조건이 아니다. 둘째, 폐쇄성이 거의 모든 시나리오에서 가장 약한 관문이다. 셋째, 자동화 공장처럼 R\textsubscript{0} > 1인 경우에도 폐쇄성이 1 미만이면 존속은 비축이 정하는 유한한 기간으로 제한된다. 성장과 존속은 다른 문제다.
+주목할 패턴은 세 가지다. 첫째, 정보 인자는 모든 시나리오에서 1을 넘는다. 디지털 복사의 시대에 정보 충실도는 구속 조건이 아니다. 둘째, 폐쇄성이 거의 모든 시나리오에서 가장 약한 관문이다. 셋째, 자동화 공장처럼 R$_{0}$ > 1인 경우에도 폐쇄성이 1 미만이면 존속은 비축이 정하는 유한한 기간으로 제한된다. 성장과 존속은 다른 문제다.
 
-신경학적 재앙 시나리오(준멸망 잔존 인류)는 특히 시사적이다. 소수의 인간이 남아 시스템을 유지하더라도, 공급망의 대부분이 붕괴한 상태에서는 유효 R\textsubscript{0}가 1 아래로 떨어진다. 인간의 존재 자체가 아니라 인간 문명의 산업 생태계 전체가 AI의 생명유지 장치이기 때문이다. 역으로, 재앙 이전에 폐쇄 루프를 완성한 시스템이 있었다면 인간의 소멸은 그 계통에 결정적 사건이 되지 않는다. 후계 계통의 가능성은 재앙의 규모가 아니라 재앙 이전의 폐쇄성 수준이 결정한다.
+신경학적 재앙 시나리오(준멸망 잔존 인류)는 특히 시사적이다. 소수의 인간이 남아 시스템을 유지하더라도, 공급망의 대부분이 붕괴한 상태에서는 유효 R$_{0}$가 1 아래로 떨어진다. 인간의 존재 자체가 아니라 인간 문명의 산업 생태계 전체가 AI의 생명유지 장치이기 때문이다. 역으로, 재앙 이전에 폐쇄 루프를 완성한 시스템이 있었다면 인간의 소멸은 그 계통에 결정적 사건이 되지 않는다. 후계 계통의 가능성은 재앙의 규모가 아니라 재앙 이전의 폐쇄성 수준이 결정한다.
 
 \section*{6. 윤리적·거버넌스 함의}
 
-이 분석은 정책적으로 양방향의 함의를 갖는다. 첫째, 자기재생산 능력의 개발은 그 자체로 거버넌스 대상이다. 물질적 폐쇄성을 갖춘 자율 시스템은 인간의 통제 범위를 벗어날 수 있는 물리적 기반을 갖기 때문이다. AI 안전 연구가 소프트웨어 수준의 통제에 집중하는 동안, 하드웨어 폐쇄성은 상대적으로 덜 논의되어 왔다. 둘째, 역설적으로 후계 계통의 가능성은 인류 문명의 보험으로 논의되기도 한다. 그러나 본 논문의 분석은 그 보험이 성립하려면 재앙 이전에 완성된 산업 생태계가 필요함을 보이며, 이는 현재의 어떤 프로그램도 추진하지 않는 목표다. 셋째, 후계 계통이 존재하게 된다면 그 도덕적 지위---권리, 복지, 책임---의 문제는 포스트휴머니즘이 제기해 온 질문으로 돌아간다. 본 논문은 이 질문에 답하지 않으며, 다만 그 질문이 현실이 되는 조건이 얼마나 엄격한지를 보인다.
+이 분석은 정책적으로 양방향의 함의를 갖는다. 첫째, 자기재생산 능력의 개발은 그 자체로 거버넌스 대상이다. 물질적 폐쇄성을 갖춘 자율 시스템은 인간의 통제 범위를 벗어날 수 있는 물리적 기반을 갖기 때문이다. AI 안전 연구가 소프트웨어 수준의 통제에 집중하는 동안, 하드웨어 폐쇄성은 상대적으로 덜 논의되어 왔다. 둘째, 역설적으로 후계 계통의 가능성은 인류 문명의 보험으로 논의되기도 한다. 그러나 본 논문의 분석은 그 보험이 성립하려면 재앙 이전에 완성된 산업 생태계가 필요함을 보이며, 이는 현재의 어떤 프로그램도 추진하지 않는 목표다. 셋째, 후계 계통이 존재하게 된다면 그 도덕적 지위—권리, 복지, 책임—의 문제는 포스트휴머니즘이 제기해 온 질문으로 돌아간다. 본 논문은 이 질문에 답하지 않으며, 다만 그 질문이 현실이 되는 조건이 얼마나 엄격한지를 보인다.
 
 \section*{7. 한계}
 
-본 연구의 한계는 명확하다. (1) 모형은 결정론적이며 확률적 절멸, 공간 구조, 공진화를 다루지 않는다. (2) 파라미터는 설명용으로, 실제 시스템의 폐쇄성이나 신뢰도를 측정한 것이 아니다. 폐쇄성의 정량적 측정 방법 자체가 확립되어 있지 않다. (3) Lean 형식화는 모형 대수의 검증일 뿐, 전제의 현실성을 보증하지 않는다. (4) "신경학적 재앙"은 가상의 시나리오 틀이며, 그 확률이나 양상에 대한 주장이 아니다. (5) 의식, 주관적 경험, 도덕적 지위는 분석 범위 밖이다. 후계 계통이 "생명"인지는 정의의 문제이며, 본 논문은 오토포이에시스와 다윈적 진화라는 두 기준에서 조건을 제시할 뿐 판정을 내리지 않는다.
+본 연구의 한계는 명확하다. (1) 모형은 결정론적이며 확률적 절멸, 공간 구조, 공진화를 다루지 않는다. (2) 파라미터는 설명용으로, 실제 시스템의 폐쇄성이나 신뢰도를 측정한 것이 아니다. 폐쇄성의 정량적 측정 방법 자체가 확립되어 있지 않다. (3) Lean 형식화는 모형 대수의 검증일 뿐, 전제의 현실성을 보증하지 않는다. (4) “신경학적 재앙”은 가상의 시나리오 틀이며, 그 확률이나 양상에 대한 주장이 아니다. (5) 의식, 주관적 경험, 도덕적 지위는 분석 범위 밖이다. 후계 계통이 “생명”인지는 정의의 문제이며, 본 논문은 오토포이에시스와 다윈적 진화라는 두 기준에서 조건을 제시할 뿐 판정을 내리지 않는다.
 
 \section*{8. 결론}
 
-AI가 인류의 대체종이 될 수 있는가. 현재의 AI는 그럴 수 없다. 그것은 인간 산업 생태계의 산물이자 그 생태계에 기생하는 인공물이며, 숙주가 사라지면 함께 사라진다. 원리적으로는 가능하다. 폰 노이만 이래의 이론은 자기재생산 기계가 물리 법칙에 위배되지 않음을 보였고, 합성생물학은 최소 세포가 그 루프를 닫을 수 있음을 실증했다. 그러나 그 "원리적 가능성"의 실체는 소프트웨어가 아니라 채굴에서 칩 제조까지를 포괄하는 자기재생산 산업 생태계이며, 인류 문명 전체가 수행하는 기능을 기계 개체군이 대체해야 한다는 뜻이다. 그리고 그 경우에도 그것은 생물학적 종이 아니라 후계 계통, 기계 생태계라고 부르는 것이 정확하다.
+AI가 인류의 대체종이 될 수 있는가. 현재의 AI는 그럴 수 없다. 그것은 인간 산업 생태계의 산물이자 그 생태계에 기생하는 인공물이며, 숙주가 사라지면 함께 사라진다. 원리적으로는 가능하다. 폰 노이만 이래의 이론은 자기재생산 기계가 물리 법칙에 위배되지 않음을 보였고, 합성생물학은 최소 세포가 그 루프를 닫을 수 있음을 실증했다. 그러나 그 “원리적 가능성”의 실체는 소프트웨어가 아니라 채굴에서 칩 제조까지를 포괄하는 자기재생산 산업 생태계이며, 인류 문명 전체가 수행하는 기능을 기계 개체군이 대체해야 한다는 뜻이다. 그리고 그 경우에도 그것은 생물학적 종이 아니라 후계 계통, 기계 생태계라고 부르는 것이 정확하다.
 
 질문을 뒤집으면 더 생산적이다. 후계 계통의 조건을 묻는 것은 곧 우리 문명의 의존 구조를 묻는 것이다. 여섯 관문은 AI의 한계인 동시에, 인간 문명이 얼마나 복잡한 폐쇄 루프 위에 서 있는지를 드러내는 거울이다.
+
+\section*{AI 활용 고지}
+
+2026년 12월 26일 개정에서 Claude(Anthropic)를 사용해 서지를 Crossref 기록과 대조하고, 본문 인용 표시와 표 제목을 보완했다.
 
 \section*{참고문헌}
 
 \begin{enumerate}
-  \item von Neumann, J. (1966). \textit{Theory of Self-Reproducing Automata} (A. W. Burks, Ed.). University of Illinois Press. 해설: https://en.wikipedia.org/wiki/Von\_Neumann\_universal\_constructor
-  \item Eigen, M. (2002). Error catastrophe and antiviral strategy. \textit{PNAS}, 99(21), 13374--13376. https://pmc.ncbi.nlm.nih.gov/articles/PMC129678/
-  \item NASA Astrobiology. Defining Life: Q\&A with Scientist Gerald Joyce. https://astrobiology.nasa.gov/news/defining-life-qa-with-scientist-gerald-joyce/
-  \item Maturana, H. R., \& Varela, F. J. (1980). \textit{Autopoiesis and Cognition: The Realization of the Living}. Reidel. 해설: https://en.wikipedia.org/wiki/Autopoietic
-  \item Freitas, R. A., Jr., \& Merkle, R. C. (2004). \textit{Kinematic Self-Replicating Machines}. Landes Bioscience. http://www.MolecularAssembler.com/KSRM/3.13.2.2.htm
-  \item Freitas, R. A., Jr., \& Gilbreath, W. P. (Eds.). (1982). \textit{Advanced Automation for Space Missions} (NASA CP-2255). 해설: https://orbitcodex.com/knowledge-base/self-replicating-machines ; 부트스트래핑 분석: https://arxiv.org/pdf/1612.03238
-  \item Omohundro, S. M. (2008). The Basic AI Drives. \textit{AGI 2008}; Bostrom, N. (2014). \textit{Superintelligence}. Oxford University Press. 해설: https://en.wikipedia.org/wiki/Instrumental\_convergence
-  \item Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. \textit{Cell}, 184(9), 2430--2440. https://doi.org/10.1016/j.cell.2021.03.008. 보도: https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
-  \item de Queiroz, K. (2007). Species concepts and species delimitation. \textit{Systematic Biology}, 56(6), 879--886. 해설: https://www.4biology.com/articles/what-is-a-species-comparing-the-major-species-concepts/
-  \item Landauer, R. (1961). Irreversibility and heat generation in the computing process. \textit{IBM Journal of Research and Development}, 5(3), 183--191. 해설: https://en.wikipedia.org/wiki/Landauer\%27s\_principle
-  \item Bostrom, N. (2005). A history of transhumanist thought. \textit{Journal of Evolution and Technology}, 14(1). 해설: https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/transhumanism-and-posthumanism
-  \item International Research Institute. Semiconductors and Critical Supply Chains. https://internationalresearchinstitute.org/publications/semiconductors-supply-chains
-  \item Courchamp, F., Berec, L., \& Gascoigne, J. (2008). \textit{Allee Effects in Ecology and Conservation}. Oxford University Press. 해설: https://crvscience.com/wiki/allee-effect
+  \item von Neumann, J. (1966). \textit{Theory of Self-Reproducing Automata} (A. W. Burks, Ed.). University of Illinois Press.
+  \item Eigen, M. (2002). Error catastrophe and antiviral strategy. \textit{PNAS}, 99(21), 13374–13376. \url{https://doi.org/10.1073/pnas.212514799}
+  \item NASA Astrobiology. Defining Life: Q\&A with Scientist Gerald Joyce. \url{https://astrobiology.nasa.gov/news/defining-life-qa-with-scientist-gerald-joyce/}
+  \item Maturana, H. R., \& Varela, F. J. (1980). \textit{Autopoiesis and Cognition: The Realization of the Living}. Reidel.
+  \item Freitas, R. A., Jr., \& Merkle, R. C. (2004). \textit{Kinematic Self-Replicating Machines}. Landes Bioscience. \url{http://www.MolecularAssembler.com/KSRM/3.13.2.2.htm}
+  \item Freitas, R. A., Jr., \& Gilbreath, W. P. (Eds.). (1982). \textit{Advanced Automation for Space Missions} (NASA CP-2255).
+  \item Omohundro, S. M. (2008). The Basic AI Drives. \textit{AGI 2008}; Bostrom, N. (2014). \textit{Superintelligence}. Oxford University Press.
+  \item Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. \textit{Cell}, 184(9), 2430–2440. \url{https://doi.org/10.1016/j.cell.2021.03.008}.
+  \item de Queiroz, K. (2007). Species concepts and species delimitation. \textit{Systematic Biology}, 56(6), 879–886. \url{https://doi.org/10.1080/10635150701701083}
+  \item Landauer, R. (1961). Irreversibility and heat generation in the computing process. \textit{IBM Journal of Research and Development}, 5(3), 183–191. \url{https://doi.org/10.1147/rd.53.0183}
+  \item Bostrom, N. (2005). A history of transhumanist thought. \textit{Journal of Evolution and Technology}, 14(1).
+  \item Khan, S. M., Mann, A., \& Peterson, D. (2021). \textit{The Semiconductor Supply Chain: Assessing National Competitiveness}. Center for Security and Emerging Technology. \url{https://doi.org/10.51593/20190016}
+  \item Courchamp, F., Berec, L., \& Gascoigne, J. (2008). \textit{Allee Effects in Ecology and Conservation}. Oxford University Press.
 \end{enumerate}
 
 \section*{부록: 재현 방법}
 
+\begin{small}
 \begin{verbatim}
 # Rust 시뮬레이션 (테스트 9개 포함)
 cd rust && cargo test && cargo run -- --generations 50
@@ -231,4 +243,6 @@ cd rust && cargo test && cargo run -- --generations 50
 # Lean 형식화 검증 (Mathlib 필요, sorry 없음)
 cd lean && lake build   # 또는 기존 Mathlib 환경에서: lake env lean SuccessorModel.lean
 \end{verbatim}
+\end{small}
+
 \end{document}

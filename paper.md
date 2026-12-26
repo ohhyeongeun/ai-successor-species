@@ -56,6 +56,8 @@
 
 위 학파들의 조건을 종합하면 여섯 관문이 도출된다. 각 관문은 필요조건이며, 평가는 가장 약한 관문이 결정한다.
 
+**표 1.** 후계 계통의 여섯 관문. 자료: 2절의 선행연구를 필자가 종합.
+
 | 관문 | 조건 | 실패 양상 |
 |---|---|---|
 | 1. 물질적 폐쇄성 | 원료에서 자기 부품 전체를 생산 | 비축 부품 소진 후 정지 |
@@ -107,6 +109,8 @@ Lean 형식화는 `weakestGate_le_left`, `weakestGate_lt_of_left_lt` 등으로, 
 
 Rust 모형은 위 관문들을 구현한 투명한 토이 모델이다. 파라미터는 실측이 아닌 설명용이며, 목적은 어느 관문이 구속 조건인지를 드러내는 것이다. 50세대 시뮬레이션 결과는 다음과 같다.
 
+**표 2.** 50세대 모의실험 결과(입력값은 설명용). 자료: 필자 계산(`rust/`).
+
 | 시나리오 | 정보 인자 σ·q^L | 공급망 신뢰도 | 유효 R₀ | 가장 약한 관문 | 판정 |
 |---|---|---|---|---|---|
 | 현재 AI | 1.36 | 0.40 | 0.24 | 0.02 (폐쇄성) | 의존적 인공물, 소멸 |
@@ -133,21 +137,25 @@ AI가 인류의 대체종이 될 수 있는가. 현재의 AI는 그럴 수 없�
 
 질문을 뒤집으면 더 생산적이다. 후계 계통의 조건을 묻는 것은 곧 우리 문명의 의존 구조를 묻는 것이다. 여섯 관문은 AI의 한계인 동시에, 인간 문명이 얼마나 복잡한 폐쇄 루프 위에 서 있는지를 드러내는 거울이다.
 
+## AI 활용 고지
+
+2026년 12월 26일 개정에서 Claude(Anthropic)를 사용해 서지를 Crossref 기록과 대조하고, 본문 인용 표시와 표 제목을 보완했다.
+
 ## 참고문헌
 
-1. von Neumann, J. (1966). *Theory of Self-Reproducing Automata* (A. W. Burks, Ed.). University of Illinois Press. 해설: https://en.wikipedia.org/wiki/Von_Neumann_universal_constructor
-2. Eigen, M. (2002). Error catastrophe and antiviral strategy. *PNAS*, 99(21), 13374–13376. https://pmc.ncbi.nlm.nih.gov/articles/PMC129678/
+1. von Neumann, J. (1966). *Theory of Self-Reproducing Automata* (A. W. Burks, Ed.). University of Illinois Press.
+2. Eigen, M. (2002). Error catastrophe and antiviral strategy. *PNAS*, 99(21), 13374–13376. https://doi.org/10.1073/pnas.212514799
 3. NASA Astrobiology. Defining Life: Q&A with Scientist Gerald Joyce. https://astrobiology.nasa.gov/news/defining-life-qa-with-scientist-gerald-joyce/
-4. Maturana, H. R., & Varela, F. J. (1980). *Autopoiesis and Cognition: The Realization of the Living*. Reidel. 해설: https://en.wikipedia.org/wiki/Autopoietic
+4. Maturana, H. R., & Varela, F. J. (1980). *Autopoiesis and Cognition: The Realization of the Living*. Reidel.
 5. Freitas, R. A., Jr., & Merkle, R. C. (2004). *Kinematic Self-Replicating Machines*. Landes Bioscience. http://www.MolecularAssembler.com/KSRM/3.13.2.2.htm
-6. Freitas, R. A., Jr., & Gilbreath, W. P. (Eds.). (1982). *Advanced Automation for Space Missions* (NASA CP-2255). 해설: https://orbitcodex.com/knowledge-base/self-replicating-machines ; 부트스트래핑 분석: https://arxiv.org/pdf/1612.03238
-7. Omohundro, S. M. (2008). The Basic AI Drives. *AGI 2008*; Bostrom, N. (2014). *Superintelligence*. Oxford University Press. 해설: https://en.wikipedia.org/wiki/Instrumental_convergence
-8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. https://doi.org/10.1016/j.cell.2021.03.008. 보도: https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
-9. de Queiroz, K. (2007). Species concepts and species delimitation. *Systematic Biology*, 56(6), 879–886. 해설: https://www.4biology.com/articles/what-is-a-species-comparing-the-major-species-concepts/
-10. Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. 해설: https://en.wikipedia.org/wiki/Landauer%27s_principle
-11. Bostrom, N. (2005). A history of transhumanist thought. *Journal of Evolution and Technology*, 14(1). 해설: https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/transhumanism-and-posthumanism
-12. International Research Institute. Semiconductors and Critical Supply Chains. https://internationalresearchinstitute.org/publications/semiconductors-supply-chains
-13. Courchamp, F., Berec, L., & Gascoigne, J. (2008). *Allee Effects in Ecology and Conservation*. Oxford University Press. 해설: https://crvscience.com/wiki/allee-effect
+6. Freitas, R. A., Jr., & Gilbreath, W. P. (Eds.). (1982). *Advanced Automation for Space Missions* (NASA CP-2255).
+7. Omohundro, S. M. (2008). The Basic AI Drives. *AGI 2008*; Bostrom, N. (2014). *Superintelligence*. Oxford University Press.
+8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. https://doi.org/10.1016/j.cell.2021.03.008.
+9. de Queiroz, K. (2007). Species concepts and species delimitation. *Systematic Biology*, 56(6), 879–886. https://doi.org/10.1080/10635150701701083
+10. Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. https://doi.org/10.1147/rd.53.0183
+11. Bostrom, N. (2005). A history of transhumanist thought. *Journal of Evolution and Technology*, 14(1).
+12. Khan, S. M., Mann, A., & Peterson, D. (2021). *The Semiconductor Supply Chain: Assessing National Competitiveness*. Center for Security and Emerging Technology. https://doi.org/10.51593/20190016
+13. Courchamp, F., Berec, L., & Gascoigne, J. (2008). *Allee Effects in Ecology and Conservation*. Oxford University Press.
 
 ## 부록: 재현 방법
 

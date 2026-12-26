@@ -56,6 +56,8 @@
 
 综合各学派条件得到六道关口。每道都是必要条件；评估由最弱者决定。
 
+**表 1.** 后继谱系的六道关口。资料：作者综合第 2 节文献。
+
 | 关口 | 条件 | 失败方式 |
 |---|---|---|
 | 1. 物质闭合性 | 从原材料生产全部自身部件 | 储备部件耗尽后停机 |
@@ -107,6 +109,8 @@ Lean 形式化证明（`weakestGate_le_left`、`weakestGate_lt_of_left_lt`）：
 
 Rust 模型将上述关口实现为透明的玩具模型。参数是说明性的而非实测；目的是揭示哪道关口起约束作用。50 代模拟结果如下。
 
+**表 2.** 50 代模拟结果（输入为说明性数值）。资料：作者计算（`rust/`）。
+
 | 情景 | 信息因子 σ·q^L | 供应可靠性 | 有效 R₀ | 最弱关口 | 判定 |
 |---|---|---|---|---|---|
 | 当今 AI | 1.36 | 0.40 | 0.24 | 0.02（闭合性） | 依赖性人造物；衰亡 |
@@ -133,21 +137,25 @@ AI 能成为人类的替代物种吗？当今的 AI 不能。它是人类工业�
 
 反转问题更有生产力。追问后继谱系的条件，就是追问我们文明的依赖结构。六道关口既是 AI 的局限，也是一面镜子，映照人类文明自身立于何等复杂的闭环之上。
 
+## AI 使用说明
+
+2026 年 12 月 26 日修订时，使用 Claude（Anthropic）将参考文献与 Crossref 记录核对，并补充了文内引用与表题。
+
 ## 参考文献
 
-1. von Neumann, J. (1966). *Theory of Self-Reproducing Automata* (A. W. Burks, Ed.). University of Illinois Press. 综述：https://en.wikipedia.org/wiki/Von_Neumann_universal_constructor
-2. Eigen, M. (2002). Error catastrophe and antiviral strategy. *PNAS*, 99(21), 13374–13376. https://pmc.ncbi.nlm.nih.gov/articles/PMC129678/
+1. von Neumann, J. (1966). *Theory of Self-Reproducing Automata* (A. W. Burks, Ed.). University of Illinois Press.
+2. Eigen, M. (2002). Error catastrophe and antiviral strategy. *PNAS*, 99(21), 13374–13376. https://doi.org/10.1073/pnas.212514799
 3. NASA Astrobiology. Defining Life: Q&A with Scientist Gerald Joyce. https://astrobiology.nasa.gov/news/defining-life-qa-with-scientist-gerald-joyce/
-4. Maturana, H. R., & Varela, F. J. (1980). *Autopoiesis and Cognition: The Realization of the Living*. Reidel. 综述：https://en.wikipedia.org/wiki/Autopoietic
+4. Maturana, H. R., & Varela, F. J. (1980). *Autopoiesis and Cognition: The Realization of the Living*. Reidel.
 5. Freitas, R. A., Jr., & Merkle, R. C. (2004). *Kinematic Self-Replicating Machines*. Landes Bioscience. http://www.MolecularAssembler.com/KSRM/3.13.2.2.htm
-6. Freitas, R. A., Jr., & Gilbreath, W. P. (Eds.). (1982). *Advanced Automation for Space Missions* (NASA CP-2255). 综述：https://orbitcodex.com/knowledge-base/self-replicating-machines ；自举分析：https://arxiv.org/pdf/1612.03238
-7. Omohundro, S. M. (2008). The Basic AI Drives. *AGI 2008*; Bostrom, N. (2014). *Superintelligence*. Oxford University Press. 综述：https://en.wikipedia.org/wiki/Instrumental_convergence
-8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. https://doi.org/10.1016/j.cell.2021.03.008. 报道：https://www.jcvi.org/media-center/genes-necessary-cell-division-modern-bacterial-cells-identified
-9. de Queiroz, K. (2007). Species concepts and species delimitation. *Systematic Biology*, 56(6), 879–886. 综述：https://www.4biology.com/articles/what-is-a-species-comparing-the-major-species-concepts/
-10. Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. 综述：https://en.wikipedia.org/wiki/Landauer%27s_principle
-11. Bostrom, N. (2005). A history of transhumanist thought. *Journal of Evolution and Technology*, 14(1). 综述：https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/transhumanism-and-posthumanism
-12. International Research Institute. Semiconductors and Critical Supply Chains. https://internationalresearchinstitute.org/publications/semiconductors-supply-chains
-13. Courchamp, F., Berec, L., & Gascoigne, J. (2008). *Allee Effects in Ecology and Conservation*. Oxford University Press. 综述：https://crvscience.com/wiki/allee-effect
+6. Freitas, R. A., Jr., & Gilbreath, W. P. (Eds.). (1982). *Advanced Automation for Space Missions* (NASA CP-2255).
+7. Omohundro, S. M. (2008). The Basic AI Drives. *AGI 2008*; Bostrom, N. (2014). *Superintelligence*. Oxford University Press.
+8. Pelletier, J., et al. (2021). Genetic requirements for cell division in a genomically minimal cell. *Cell*, 184(9), 2430–2440. https://doi.org/10.1016/j.cell.2021.03.008.
+9. de Queiroz, K. (2007). Species concepts and species delimitation. *Systematic Biology*, 56(6), 879–886. https://doi.org/10.1080/10635150701701083
+10. Landauer, R. (1961). Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3), 183–191. https://doi.org/10.1147/rd.53.0183
+11. Bostrom, N. (2005). A history of transhumanist thought. *Journal of Evolution and Technology*, 14(1).
+12. Khan, S. M., Mann, A., & Peterson, D. (2021). *The Semiconductor Supply Chain: Assessing National Competitiveness*. Center for Security and Emerging Technology. https://doi.org/10.51593/20190016
+13. Courchamp, F., Berec, L., & Gascoigne, J. (2008). *Allee Effects in Ecology and Conservation*. Oxford University Press.
 
 ## 附录：复现方法
 
