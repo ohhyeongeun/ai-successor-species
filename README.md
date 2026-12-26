@@ -12,7 +12,7 @@
 
 ## 구성
 
-- [paper.md](paper.md) — 논문 본문 (한국어) · [paper.en.md](paper.en.md) · [paper.zh.md](paper.zh.md)
+- [paper.md](paper.md) ([LaTeX](paper.tex) · [PDF](paper.pdf)) — 논문 본문 (한국어) · [paper.en.md](paper.en.md) ([LaTeX](paper.en.tex) · [PDF](paper.en.pdf)) · [paper.zh.md](paper.zh.md) ([LaTeX](paper.zh.tex) · [PDF](paper.zh.pdf))
 - `lean/SuccessorModel.lean` — Lean 4 형식화 (정리 28개, sorry 없음): 오류 임계값, 폐쇄성·비축 한계, 직렬 신뢰도, Allee 임계값, 결합적 기준, 복제자 선택
 - `rust/` — 시나리오 시뮬레이션 CLI (테스트 9개): 현재 AI, 자동화 공장, 폰 노이만 시드, 합성 세포, 준멸망 잔존 인류
 
